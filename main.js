@@ -1,5 +1,9 @@
 // @ts-check
 
+// lucide's UMD build loads (deferred) just before this file and swaps each <i data-lucide> for its inline SVG.
+// Optional call: if the CDN is unreachable, the topic cards still render with their text labels.
+/** @type {any} */ (window).lucide?.createIcons();
+
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 

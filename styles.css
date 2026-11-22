@@ -442,6 +442,36 @@ a.badge:hover {
   padding: 1px 6px
 }
 
+.topics {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 32px
+}
+
+.topics li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  background: var(--chip);
+  border: 1px solid #232428;
+  border-radius: 8px
+}
+
+.topics svg {
+  width: 64px;
+  height: 64px;
+  stroke-width: 1.75;
+  color: var(--white)
+}
+
 .stack {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -626,5 +656,14 @@ footer .fl {
 
   .navlinks .hide-sm {
     display: none
+  }
+
+  /* two columns of centered labels get too cramped at phone width */
+  .topics {
+    grid-template-columns: 1fr
+  }
+
+  .topics li {
+    padding: 16px
   }
 }
