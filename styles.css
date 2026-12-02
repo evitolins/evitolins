@@ -5,6 +5,8 @@
   --muted: #9ca3af;
   --dim: #6b7280;
   --faint: #4b5563;
+  /* dimmest gray that still meets WCAG AA (4.5:1) on --bg for small text */
+  --subtle: #757c89;
   --line: #1f2937;
   --chip: #17181b;
   --green: #22c55e;
@@ -383,17 +385,11 @@ h2 a {
   margin-left: 6px
 }
 
-.t .head .now,
 .t .head .note {
-  color: var(--green);
+  color: var(--dim);
   font-weight: 400;
   font-size: 12px;
   margin-left: 6px
-}
-
-/* same look as .now, minus the green */
-.t .head .note {
-  color: var(--dim)
 }
 
 .t:last-child {
@@ -462,7 +458,7 @@ blockquote {
   border-inline-start: 3px solid var(--faint);
   padding-inline-start: 1em;
   font-size: 14px;
-  color: var(--dim)
+  color: var(--subtle)
 }
 
 /* extra room between the playground disclaimer and the project list below it */
