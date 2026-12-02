@@ -383,11 +383,21 @@ h2 a {
   margin-left: 6px
 }
 
-.t .head .now {
+.t .head .now,
+.t .head .note {
   color: var(--green);
   font-weight: 400;
   font-size: 12px;
   margin-left: 6px
+}
+
+/* same look as .now, minus the green */
+.t .head .note {
+  color: var(--dim)
+}
+
+.t:last-child {
+  padding-bottom: 0
 }
 
 .t p {
@@ -442,6 +452,37 @@ a.badge:hover {
   padding: 1px 6px
 }
 
+/* multi-paragraph .bio blocks */
+.intro {
+  display: grid;
+  gap: 1em
+}
+
+blockquote {
+  border-inline-start: 3px solid var(--faint);
+  padding-inline-start: 1em;
+  font-size: 14px;
+  color: var(--dim)
+}
+
+/* extra room between the playground disclaimer and the topic cards */
+#projects blockquote {
+  margin-block-end: 4em
+}
+
+.demo-links {
+  padding: 0 1em;
+  list-style-position: inside
+}
+
+.demo-links a {
+  text-decoration: underline
+}
+
+.demo-links a:hover {
+  color: var(--white)
+}
+
 .topics {
   list-style: none;
   display: grid;
@@ -494,6 +535,12 @@ a.badge:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px
+}
+
+/* the "Follow" link under the grid */
+.lens + .ghost {
+  display: inline-block;
+  margin-top: 16px
 }
 
 .tile {
@@ -656,6 +703,15 @@ footer .fl {
 
   .navlinks .hide-sm {
     display: none
+  }
+
+  blockquote {
+    padding-inline-start: .75em
+  }
+
+  section.container {
+    padding: 1.5em 1.25em;
+    border-radius: 20px
   }
 
   /* two columns of centered labels get too cramped at phone width */
