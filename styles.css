@@ -465,7 +465,7 @@ blockquote {
   color: var(--dim)
 }
 
-/* extra room between the playground disclaimer and the topic cards */
+/* extra room between the playground disclaimer and the project list below it */
 #projects blockquote {
   margin-block-end: 4em
 }
