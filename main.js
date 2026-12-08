@@ -25,7 +25,8 @@ const PUNCT_MS = { ',': 620, ';': 260, ':': 260, '—': 260 };
  * Reads a headline's text plus the pauses marked inline with `<i data-pause></i>`
  * (optionally `data-pause="ms"`). The markers are empty, so they're invisible without JS.
  * @param {Element} el
- * @returns {{ text: string, pauses: Map<number, number> }} pauses keyed by characters typed so far
+ * @returns {{ text: string, pauses: Map<number, number> }} trimmed text, and pauses keyed by how many
+ *   characters of that trimmed text have been typed when they fire
  */
 function parseLine(el) {
   let text = '';
@@ -39,7 +40,18 @@ function parseLine(el) {
       text += (node.textContent ?? '').replace(/\s+/g, ' ');
     }
   }
-  return { text: text.trim(), pauses };
+  // Keys were counted on the untrimmed text; shift them back past any leading whitespace
+  // so they line up with the trimmed text that actually gets typed.
+  const lead = text.length - text.trimStart().length;
+  if (lead === 0) return { text: text.trim(), pauses };
+  /** @type {Map<number, number>} */
+  const shifted = new Map();
+  for (const [at, ms] of pauses) {
+    // A marker inside the leading whitespace lands at 0; colliding keys add up like adjacent markers do.
+    const key = Math.max(0, at - lead);
+    shifted.set(key, (shifted.get(key) ?? 0) + ms);
+  }
+  return { text: text.trim(), pauses: shifted };
 }
 
 /**
