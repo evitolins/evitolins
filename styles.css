@@ -710,12 +710,15 @@ footer .fl {
     border-radius: 20px
   }
 
-  /* two columns of centered labels get too cramped at phone width */
-  .topics {
-    grid-template-columns: 1fr
+  /* keep the 2x2 grid at phone width; tighten padding, icon and label so
+     longer labels ("agentic workflows and tooling") still wrap cleanly */
+  .topics li {
+    padding: 14px 10px;
+    font-size: 13px
   }
 
-  .topics li {
-    padding: 16px
+  .topics svg {
+    width: 44px;
+    height: 44px
   }
 }
