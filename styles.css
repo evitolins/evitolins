@@ -646,13 +646,14 @@ footer .fl {
   gap: 14px
 }
 
-.reveal {
+/* Hide-then-reveal only when main.js has added .js to <html>, so sections stay visible with JS disabled. */
+.js .reveal {
   opacity: 0;
   transform: translateY(8px);
   transition: opacity .6s ease, transform .6s ease
 }
 
-.reveal.in {
+.js .reveal.in {
   opacity: 1;
   transform: none
 }
